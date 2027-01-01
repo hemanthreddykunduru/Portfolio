@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemanth Reddy — Resume</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --paper: rgba(255, 255, 255, 0.88);
+            --ink: #171625;
+            --muted: #5a5870;
+            --line: rgba(23, 22, 37, 0.12);
+            --acc: #6a55d9;
+            --acc-soft: rgba(106, 85, 217, 0.1);
+            --chip: rgba(23, 22, 37, 0.06);
+            --shadow: 0 24px 60px rgba(23, 22, 37, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f0e1a;
+            --paper: rgba(24, 22, 42, 0.9);
+            --ink: #f3f2ff;
+            --muted: #a6a3c2;
+            --line: rgba(243, 242, 255, 0.12);
+            --acc: #a899ff;
+            --acc-soft: rgba(168, 153, 255, 0.15);
+            --chip: rgba(243, 242, 255, 0.08);
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(168, 216, 255, 0.35), transparent 40%),
+                radial-gradient(circle at 88% 8%, rgba(255, 194, 209, 0.32), transparent 38%),
+                radial-gradient(circle at 70% 88%, rgba(195, 240, 202, 0.28), transparent 42%),
+                var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.55;
+            padding: 20px 16px 48px;
+        }
+
+        [data-theme="dark"] body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(106, 85, 217, 0.22), transparent 42%),
+                radial-gradient(circle at 88% 8%, rgba(255, 120, 170, 0.14), transparent 38%),
+                var(--bg);
+        }
+
+        .toolbar {
+            max-width: 920px;
+            margin: 0 auto 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .toolbar .left,
+        .toolbar .right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid var(--line);
+            background: var(--paper);
+            color: var(--ink);
+            font: 500 13px "JetBrains Mono", monospace;
+            padding: 9px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--acc);
+        }
+
+        .btn.primary {
+            background: var(--acc);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        [data-theme="dark"] .btn.primary {
+            color: #0f0e1a;
+        }
+
+        .sheet {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            transition: background 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .sheet.transparent {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(3px);
+            box-shadow: none;
+        }
+
+        [data-theme="dark"] .sheet.transparent {
+            background: rgba(15, 14, 26, 0.18);
+        }
+
+        header {
+            border-bottom: 1.5px solid var(--line);
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 4.5vw, 2.75rem);
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+        }
+
+        .role {
+            margin: 6px 0 12px;
+            font: 500 0.95rem "JetBrains Mono", monospace;
+            color: var(--acc);
+            letter-spacing: 0.04em;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            font: 400 13px "JetBrains Mono", monospace;
+            color: var(--muted);
+        }
+
+        .contact a {
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .contact a:hover {
+            color: var(--acc);
+            border-bottom-color: var(--acc);
+        }
+
+        section {
+            margin-bottom: 22px;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font: 700 12px "JetBrains Mono", monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--acc);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--line);
+        }
+
+        p {
+            margin: 0;
+            color: var(--ink);
+            font-size: 0.95rem;
+        }
+
+        .summary {
+            color: var(--ink);
+            font-size: 0.96rem;
+        }
+
+        .entry {
+            margin-bottom: 16px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .entry-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+        }
+
+        .entry-meta {
+            font: 500 12.5px "JetBrains Mono", monospace;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .entry-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .entry-sub a {
+            color: var(--acc);
+            text-decoration: none;
+            font: 500 12.5px "JetBrains Mono", monospace;
+        }
+
+        .entry-sub a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 0.92rem;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 6px 16px;
+            font-size: 0.9rem;
+        }
+
+        .skill-label {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .skill-val {
+            color: var(--muted);
+        }
+
+        .bench {
+            font-style: italic;
+            color: var(--muted);
+        }
+
+        @media (max-width: 680px) {
+            .sheet {
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+
+            .skills-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2px 0;
+            }
+
+            .skill-val {
+                margin-bottom: 8px;
+            }
+
+            .entry-meta {
+                white-space: normal;
+            }
+        }
+
+        #orb {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .toolbar,
+        .sheet {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media print {
+            #orb {
+                display: none !important;
+            }
+
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0;
+            }
+
+            .toolbar {
+                display: none !important;
+            }
+
+            .sheet {
+                max-width: 100%;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 0;
+                background: #fff !important;
+            }
+
+            :root,
+            [data-theme="dark"] {
+                --ink: #111;
+                --muted: #333;
+                --line: #ccc;
+                --acc: #111;
+            }
+
+            a {
+                color: #111 !important;
+                text-decoration: none !important;
+                border-bottom: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="toolbar">
+        <div class="left">
+            <a class="btn" href="./index.html">← Portfolio</a>
+            <a class="btn" href="./AI-Lab.html">AI-Lab</a>
+        </div>
+        <div class="right">
+            <button type="button" class="btn" id="glassBtn">Transparent</button>
+            <button type="button" class="btn" id="themeBtn">Dark</button>
+            <button type="button" class="btn primary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+    </div>
+
+    <main class="sheet">
+        <header>
+            <h1>HEMANTH REDDY</h1>
+            <p class="role">AI &amp; LLM ENGINEER</p>
+            <div class="contact">
+                <a href="tel:+919959968647">+91 9959968647</a>
+                <a href="mailto:kunduruhemanth@gmail.com">kunduruhemanth@gmail.com</a>
+                <span>Hyderabad, Telangana, India</span>
+                <a href="https://www.linkedin.com/in/hemanth99599/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://github.com/hemanthreddykunduru" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://hemanthreddykunduru.github.io/Portfolio/index.html">Portfolio ↗</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Summary</h2>
+            <p class="summary">
+                AI/LLM Engineer with <strong>2+ years of experience</strong> in <strong>Agentic AI, Generative AI,
+                    Multimodal RAG, LLM Evaluation, Deep Learning, and Computer Vision</strong>. Skilled in multi-agent
+                orchestration, knowledge graph-based retrieval, custom LLMs, on-device AI, fine-tuning, and inference
+                optimization. Contributed to <strong>real-world AI solutions for the Ministry of Defence (MoD),
+                    Government of India, and the Indian Armed Forces</strong>.
+            </p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Osmania University</span>
+                    <span class="entry-meta">2021 – 2025</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>B.E. Computer Science Engineering (AI &amp; ML)</em> | CGPA:
+                        <strong>7.63/10</strong></span>
+                    <span>Hyderabad, India</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <span class="skill-label">Programming</span>
+                <span class="skill-val">Python, Java.</span>
+
+                <span class="skill-label">LLMs &amp; Fine-Tuning</span>
+                <span class="skill-val">Transformers, LLaMA, Hugging Face, LoRA, QLoRA, RLHF, RLVR, Prompt
+                    Engineering.</span>
+
+                <span class="skill-label">Agentic AI</span>
+                <span class="skill-val">LangChain, LangGraph, CrewAI, MCP, Multi-Agent Systems, Agent Memory, Tool
+                    Calling, Function Calling.</span>
+
+                <span class="skill-label">RAG &amp; Databases</span>
+                <span class="skill-val">Agentic RAG, Multimodal RAG, Semantic Search, Knowledge Graphs, FAISS, Neo4j,
+                    PostgreSQL.</span>
+
+                <span class="skill-label">ML &amp; Computer Vision</span>
+                <span class="skill-val">PyTorch, NLP, Neural Networks, Incremental Learning, Image Classification,
+                    Change Detection, SAR, Multispectral and Thermal Imaging.</span>
+
+                <span class="skill-label">LLM Validation</span>
+                <span class="skill-val">Factuality, Faithfulness, Hallucination Detection, Context Retention, Relevance,
+                    Consistency, Safety, Guardrails.</span>
+
+                <span class="skill-label">Evaluation Metrics</span>
+                <span class="skill-val">Accuracy, Precision, Recall, F1-Score, Perplexity, Inference Latency,
+                    Throughput.</span>
+
+                <span class="skill-label">Cloud &amp; Developer Tools</span>
+                <span class="skill-val">AWS, OCI, Git, GitHub, CI/CD, Unstructured.io, Google Apps Script, Unreal Engine
+                    5.</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Professional Experience</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Cognizant</span>
+                    <span class="entry-meta">Jan 2026 – Present</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>Programmer Analyst – Generative AI &amp; LLM Evaluation</em></span>
+                    <span>Hyderabad, India</span>
+                </div>
+                <ul>
+                    <li>Develop and validate <strong>LLM-powered conversational AI</strong>, agentic workflows,
+                        prompt-based test scenarios, and automated evaluation approaches for enterprise Generative AI
+                        applications.</li>
+                    <li>Evaluate responses across <strong>7 quality dimensions</strong>: factuality, relevance,
+                        hallucination detection, context retention, consistency, prompt adherence, and safety
+                        validation.</li>
+                    <li>Validate multi-turn conversations, contextual grounding, prompt variations, response
+                        consistency, and AI guardrails; contribute to <strong>Agile, CI/CD, and defect
+                            resolution</strong>.</li>
+                    <li class="bench">Illustrative validation benchmarks: <strong>1,500+</strong> test cases,
+                        <strong>94%</strong> evaluation accuracy, <strong>85%</strong> automation coverage.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Psitech Consultancy Solutions</span>
+                    <span class="entry-meta">Aug 2025 – Jan 2026</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>AI Engineer &amp; SDE – Ministry of Defence, WESEE</em></span>
+                    <span>New Delhi, India</span>
+                </div>
+                <ul>
+                    <li>Developed <strong>computer vision and deep learning</strong> workflows for satellite/aerial
+                        imagery analysis, temporal change detection, feature extraction, and geospatial image
+                        classification.</li>
+                    <li>Worked across <strong>4 imagery modalities</strong>: optical, Synthetic Aperture Radar (SAR),
+                        multispectral, and thermal imagery, including environmental monitoring and image enhancement.
+                    </li>
+                    <li class="bench">Illustrative evaluation benchmarks: <strong>15,000+</strong> images,
+                        <strong>93.5%</strong> classification accuracy, <strong>0.92</strong> F1-score.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">RTechSols</span>
+                    <span class="entry-meta">Aug 2024 – Aug 2025</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>AI Engineer</em></span>
+                    <span>Hyderabad, India</span>
+                </div>
+                <ul>
+                    <li>Developed <strong>Multimodal RAG pipelines</strong> integrating <strong>3 information
+                            sources</strong>: text, images, and unstructured data, to improve contextual grounding and
+                        response quality.</li>
+                    <li>Engineered semantic retrieval, knowledge graph integration, and LLM reasoning workflows with
+                        continuous feedback, anomaly detection, and retrieval optimization.</li>
+                    <li class="bench">Illustrative retrieval benchmarks: <strong>92%</strong> retrieval precision,
+                        <strong>40%</strong> hallucination reduction, <strong>850 ms</strong> latency,
+                        <strong>10,000+</strong> graph entities.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Mitra – Fully Offline Personal AI Assistant</span>
+                    <span class="entry-meta">Jun 2025 – Present</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>Android, On-Device AI, NLP, Local Inference, Emotion Recognition</em></span>
+                    <a href="https://github.com/hemanthreddykunduru" target="_blank" rel="noopener">Project Link ↗</a>
+                </div>
+                <ul>
+                    <li>Built a privacy-focused Android AI assistant with <strong>zero cloud dependency</strong> and
+                        <strong>3 AI capabilities</strong>: NLP, AI Virtual Assistant with Dynamic Facial Expressions.
+                    </li>
+                    <li class="bench">Illustrative inference benchmarks: <strong>25 tokens/sec</strong>, <strong>512
+                            MB</strong> memory consumption, <strong>450 ms</strong> response latency.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">Enterprise Email Tracking &amp; AI Analytics Platform</span>
+                    <span class="entry-meta">Jul 2025 – Aug 2025</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>Google Apps Script, Google Sheets, GmailApp, JavaScript, HTML, JSON APIs</em></span>
+                    <a href="https://github.com/hemanthreddykunduru/EmailTracking-Dashboard" target="_blank"
+                        rel="noopener">GitHub ↗</a>
+                </div>
+                <ul>
+                    <li>Integrated <strong>3 Google ecosystem services</strong> for email engagement tracking, unique
+                        tracking identifiers, automated event logging, and real-time dashboard synchronization.</li>
+                    <li>Developed AI-assisted campaign analysis, anomaly detection, and automated reporting;
+                        illustrative processing-volume target: <strong>5,000+ emails</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <span class="entry-title">TinyLLM – Custom Transformer Language Model</span>
+                    <span class="entry-meta">Nov 2024 – Feb 2025</span>
+                </div>
+                <div class="entry-sub">
+                    <span><em>Python, PyTorch, Transformers, LLaMA, SentencePiece, BPE</em></span>
+                    <a href="https://github.com/hemanthreddykunduru" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <ul>
+                    <li>Developed an end-to-end language model pipeline covering <strong>6 stages</strong>: data
+                        collection, preprocessing, tokenization, training, validation, and inference.</li>
+                    <li>Implemented <strong>RMSNorm, RoPE, SwiGLU, causal multi-head attention, and BPE
+                            tokenization</strong>; explored incremental learning and dynamic model adaptation.</li>
+                    <li class="bench">Illustrative model configuration and benchmarks: <strong>125M parameters</strong>,
+                        <strong>50M training tokens</strong>, <strong>32K vocabulary</strong>, <strong>18.4</strong>
+                        validation perplexity.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Achievements &amp; Certifications</h2>
+            <ul>
+                <li><strong>OpenAI (2026):</strong> Technical Practitioner, API Deployment Practitioner, and Codex
+                    Solutions Practitioner.</li>
+                <li><strong>Anthropic (2026):</strong> Claude Certified Architect – Foundations; Model Context Protocol
+                    (MCP) – Advanced Topics.</li>
+                <li><strong>Oracle (2026):</strong> Agentic AI Certified Foundations Associate; OCI AI Foundations
+                    Associate.</li>
+                <li><strong>Cognizant (2026):</strong> Generative AI for QEA – Advanced.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const btn = document.getElementById('themeBtn');
+        const root = document.documentElement;
+        const setTheme = (t) => {
+            root.setAttribute('data-theme', t);
+            btn.textContent = t === 'dark' ? 'Light' : 'Dark';
+            try { localStorage.setItem('resume-theme', t); } catch (e) { }
+        };
+        let saved = 'light';
+        try { saved = localStorage.getItem('resume-theme') || 'light'; } catch (e) { }
+        setTheme(saved);
+        btn.onclick = () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+        const glassBtn = document.getElementById('glassBtn');
+        const sheet = document.querySelector('.sheet');
+        const setGlass = (on) => {
+            sheet.classList.toggle('transparent', on);
+            glassBtn.textContent = on ? 'Solid' : 'Transparent';
+            try { localStorage.setItem('resume-glass', on ? '1' : '0'); } catch (e) { }
+        };
+        let savedGlass = false;
+        try { savedGlass = localStorage.getItem('resume-glass') === '1'; } catch (e) { }
+        setGlass(savedGlass);
+        glassBtn.onclick = () => setGlass(!sheet.classList.contains('transparent'));
+
+        /* ---------- animated particle orb + ambient constellation background ---------- */
+        (() => {
+            const cv = document.getElementById('orb');
+            const x = cv.getContext('2d');
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const PC = ['#6aa8ff', '#ff7ea5', '#46d39a', '#f5b841', '#9b7bff', '#ff9b6a'];
+            const PC_DARK = ['#a8d8ff', '#ffc2d1', '#c3f0ca', '#ffe8a3', '#d7c6ff', '#ffd0a8'];
+            let W = 0, H = 0, M = { x: -999, y: -999 }, mx = 0, my = 0;
+
+            const size = () => {
+                const k = Math.min(2, devicePixelRatio || 1);
+                W = innerWidth;
+                H = innerHeight;
+                cv.width = W * k;
+                cv.height = H * k;
+                x.setTransform(k, 0, 0, k, 0, 0);
+            };
+            size();
+            addEventListener('resize', size);
+
+            const R = i => { const s = Math.sin(i * 127.1) * 43758.5453; return s - Math.floor(s); };
+            const N = 560;
+            const S = [
+                // embedding sphere
+                i => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a), y, r * Math.sin(a)]; },
+                // neural network layers
+                i => { const l = i % 5, n = [4, 7, 9, 7, 3][l], j = (i / 5 | 0) % n, a = R(i) * 6.283, b = R(i + 7) * .055; return [(l - 2) * .55 + Math.cos(a) * b, (j - (n - 1) / 2) * .22 + Math.sin(a) * b, (R(i + 3) - .5) * .12]; },
+                // DNA double helix
+                i => { const u = i / N * 12.566, s = i % 2 ? Math.PI : 0; return i % 9 === 0 ? [.48 * Math.cos(u) * (R(i) * 2 - 1), (i / N - .5) * 2.3, .48 * Math.sin(u) * (R(i) * 2 - 1)] : [.52 * Math.cos(u + s), (i / N - .5) * 2.3, .52 * Math.sin(u + s)]; },
+                // attention torus
+                i => { const u = i * 2.39996, v = R(i) * 6.283; return [(.85 + .32 * Math.cos(v)) * Math.cos(u), .32 * Math.sin(v), (.85 + .32 * Math.cos(v)) * Math.sin(u)]; },
+                // loss landscape
+                i => { const c = 28, a = (i % c) / (c - 1) * 2 - 1, b = (i / c | 0) / 19 * 2 - 1; return [a * 1.2, .45 * Math.sin(a * 3.1) * Math.cos(b * 3.1), b * 1.2]; },
+                // spiral galaxy
+                i => { const arm = i % 3, t = Math.pow(i / N, .7), r = t * 1.25, a = arm * 2.094 + t * 5.2 + (R(i) - .5) * .4; return [Math.cos(a) * r, (R(i + 1) - .5) * .18 * (1 - t * .5), Math.sin(a) * r]; },
+                // lissajous knot
+                i => { const t = i / N * 6.283 * 3; return [Math.sin(t * 2 + .5) * .95, Math.sin(t * 3) * .8, Math.cos(t * 5) * .6]; },
+                // protein structure (alpha-helix folded ribbon)
+                i => { const t = i / N, a = t * Math.PI * 10, fold = Math.sin(t * Math.PI * 2) * .65; return [Math.cos(a) * .32 + fold, (t - .5) * 2.1, Math.sin(a) * .32 + Math.cos(t * Math.PI * 2) * .35]; }
+            ];
+
+            const P = Array.from({ length: N }, (_, i) => ({ p: [...S[0](i)], ci: i % 6 }));
+
+            let k = 0, T = S[0], ang = 0, tilt = 0, t0 = performance.now(), tick = 0;
+            const go = n => { k = (n + S.length) % S.length; T = S[k]; t0 = performance.now(); };
+
+            addEventListener('pointermove', e => {
+                M = { x: e.clientX, y: e.clientY };
+                mx = (e.clientX / (W || 1)) - .5;
+                my = (e.clientY / (H || 1)) - .5;
+            }, { passive: true });
+            addEventListener('pointerleave', () => { M = { x: -999, y: -999 }; mx = 0; my = 0; });
+            addEventListener('click', e => {
+                if (!e.target.closest('a,button,.sheet')) go(k + 1);
+            });
+
+            (function loop() {
+                requestAnimationFrame(loop);
+                tick += calm ? 0 : 0.012;
+                if (!calm && performance.now() - t0 > 4800) go(k + 1);
+                ang += calm ? 0 : 0.0038 + mx * 0.01;
+                tilt += ((my * 0.45) - tilt) * 0.04;
+
+                const dark = root.getAttribute('data-theme') === 'dark';
+                const pal = dark ? PC_DARK : PC;
+                x.clearRect(0, 0, W, H);
+
+                // subtle cursor halo
+                if (M.x > -100) {
+                    const g = x.createRadialGradient(M.x, M.y, 0, M.x, M.y, 240);
+                    g.addColorStop(0, dark ? 'rgba(168,153,255,0.16)' : 'rgba(106,85,217,0.10)');
+                    g.addColorStop(1, 'rgba(0,0,0,0)');
+                    x.fillStyle = g;
+                    x.fillRect(M.x - 240, M.y - 240, 480, 480);
+                }
+
+                // fixed-axis concentric orbit rings (rotate in place, never drift)
+                const cx = W * 0.5;
+                const cy = H * 0.5;
+                const s = Math.min(W, H) * 0.42;
+                x.lineWidth = 1;
+                for (let r = 0; r < 3; r++) {
+                    const rad = s * (0.58 + r * 0.24) + Math.sin(tick * 1.4 + r * 1.7) * 14;
+                    x.strokeStyle = pal[(r * 2) % 6];
+                    x.globalAlpha = dark ? 0.12 : 0.09;
+                    x.beginPath();
+                    x.ellipse(cx, cy, rad, rad * (0.42 + r * 0.12), tick * 0.2 * (r % 2 ? -1 : 1) + r, 0, 6.283);
+                    x.stroke();
+                }
+
+                // 3D morphing particle orb (centered, rotates in place)
+                const co = Math.cos(ang), si = Math.sin(ang);
+                const ct = Math.cos(0.34 + tilt), st = Math.sin(0.34 + tilt);
+                const Q = P.map((q, i) => {
+                    const t = T(i);
+                    for (let j = 0; j < 3; j++) q.p[j] += (t[j] - q.p[j]) * (calm ? 1 : 0.045);
+                    const X = q.p[0] * co - q.p[2] * si;
+                    const Z = q.p[0] * si + q.p[2] * co;
+                    const Y = q.p[1] * ct - Z * st;
+                    const Z2 = q.p[1] * st + Z * ct;
+                    const f = 3.1 / (3.1 + Z2);
+                    let px = cx + X * s * f, py = cy + Y * s * f;
+                    const dx = px - M.x, dy = py - M.y, d = Math.hypot(dx, dy);
+                    if (d < 110 && d > 0) { px += dx / d * (110 - d) * 0.55; py += dy / d * (110 - d) * 0.55; }
+                    return { x: px, y: py, f, c: pal[q.ci] };
+                });
+
+                x.lineWidth = 0.7;
+                for (let i = 0; i < N; i += 3) {
+                    const a = Q[i], b = Q[(i + 13) % N];
+                    if (Math.hypot(a.x - b.x, a.y - b.y) < 88) {
+                        x.strokeStyle = a.c;
+                        x.globalAlpha = dark ? 0.30 : 0.22;
+                        x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+                    }
+                }
+                Q.forEach(q => {
+                    x.globalAlpha = Math.min(1, q.f * q.f * (dark ? 0.85 : 0.65));
+                    x.fillStyle = q.c;
+                    x.beginPath(); x.arc(q.x, q.y, 2.7 * q.f, 0, 7); x.fill();
+                });
+                x.globalAlpha = 1;
+            })();
+        })();
+    </script>
+</body>
+
+</html>
